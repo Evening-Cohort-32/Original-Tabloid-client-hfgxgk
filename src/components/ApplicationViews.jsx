@@ -10,7 +10,7 @@ export default function ApplicationViews() {
       </Route>
       <Route path="/posts">
         <Route index element={<Posts />} />
-        <Route path=":id" element={<PostDetails />} />
+        <Route path=":postId" element={<PostDetails />} />
       </Route>
       <Route path="*" element={<p>Whoops, nothing here...</p>} />
     </Routes>
