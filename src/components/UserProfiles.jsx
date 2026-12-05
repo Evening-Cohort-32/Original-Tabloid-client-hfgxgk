@@ -23,7 +23,7 @@ export const UserProfiles = () => {
                 <b>{up.fullName}</b>
               </p>
               <p>{up.userName}</p>
-              <p>Admin Status: Awaiting Auth Updates</p>
+              <p>Admin Status: {up.isAdmin.toString()}</p>
               <br></br>
             </div>
           );

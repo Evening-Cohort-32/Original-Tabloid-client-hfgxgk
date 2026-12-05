@@ -22,7 +22,7 @@ export const Posts = () => {
               <p>
                 <b>{post.title}</b>
               </p>
-              <p>by {post.authorUser.username}</p>
+              <p>by {post.authorUser.fullName}</p>
               <p>Category: {post.categoryId}</p>
               <br></br>
             </div>
