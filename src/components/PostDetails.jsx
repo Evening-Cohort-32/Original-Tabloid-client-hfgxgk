@@ -1,0 +1,39 @@
+import { useEffect, useState } from "react"
+import { useParams } from "react-router-dom"
+import { getPostById } from "../services/postService.js"
+import "./Style/PostDetails.css"
+
+export const PostDetails = () => {
+  const { postId } = useParams()
+  const [post, setPost] = useState({})
+
+  useEffect(() => {
+    getPostById(postId).then(setPost)
+  }, [])
+
+  return (
+    <div className="container">
+      <div className="image-container">
+        <img src={post.headerImage} />
+      </div>
+      <div className="post-body">
+        <h1 className="title">{post.title}</h1>
+        <h2 className="category">{post.category?.name}</h2>
+
+        <div className="details">
+          <h3>{post.authorUser?.userName}</h3>
+          {/* UserName is not yet accessible */}
+          <h3>
+            {new Date(post.publicationDate).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })}
+          </h3>
+        </div>
+
+        <h3 className="body">{post.content}</h3>
+      </div>
+    </div>
+  )
+}
