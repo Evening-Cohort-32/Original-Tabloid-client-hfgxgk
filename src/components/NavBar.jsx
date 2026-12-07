@@ -12,6 +12,9 @@ export default function NavBar() {
           <li>
             <Link to="/posts">Posts</Link>
           </li>
+          <li>
+            <Link to="/userProfiles">User Profiles</Link>
+          </li>
         </ul>
       </Navbar>
     </div>

@@ -1,6 +1,7 @@
-import { Route, Routes } from "react-router-dom"
-import { Posts } from "./Posts.jsx"
-import { PostDetails } from "./PostDetails.jsx"
+import { Route, Routes } from "react-router-dom";
+import { Posts } from "./Posts.jsx";
+import { PostDetails } from "./PostDetails.jsx";
+import { UserProfiles } from "./UserProfiles.jsx";
 
 export default function ApplicationViews() {
   return (
@@ -12,7 +13,8 @@ export default function ApplicationViews() {
         <Route index element={<Posts />} />
         <Route path=":postId" element={<PostDetails />} />
       </Route>
+      <Route path="/userProfiles" element={<UserProfiles />} />
       <Route path="*" element={<p>Whoops, nothing here...</p>} />
     </Routes>
-  )
+  );
 }
