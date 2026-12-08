@@ -1,0 +1,35 @@
+.title{
+    margin-top: 20px;
+}
+
+.comment-container {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.comment{
+    border: 1px,solid,black;
+    padding: 5px;
+}
+
+.comment-top{
+    display: flex;
+    gap: 2rem;
+}
+
+.date{
+    color: rgb(121, 121, 121);
+    font-size: medium;
+}
+
+.author{
+    color: brown;
+}
+.subject{
+    font-size: x-large;
+}
+.content{
+    font-size: large;
+}
