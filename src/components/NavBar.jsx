@@ -22,6 +22,9 @@ export default function NavBar({ loggedInUser, setLoggedInUser }) {
           <li>
             <Link to="/posts">Posts</Link>
           </li>
+          <li>
+            <Link to="/userProfiles">User Profiles</Link>
+          </li>
         </ul>
         {loggedInUser && (
           <Button color="primary" onClick={handleLogout}>
