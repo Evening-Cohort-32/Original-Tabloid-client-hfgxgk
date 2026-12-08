@@ -4,6 +4,7 @@ import { PostDetails } from "./PostDetails.jsx";
 import { AuthorizedRoute } from "./auth/AuthorizedRoute.jsx";
 import { Login } from "./auth/Login.jsx";
 import { UserProfiles } from "./UserProfiles.jsx";
+import { ProfileDetails } from "./ProfileDetails.jsx";
 
 export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
   return (
@@ -40,7 +41,26 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
         path="/login"
         element={<Login setLoggedInUser={setLoggedInUser} />}
       />
-      <Route path="/userProfiles" element={<UserProfiles />} />
+
+      <Route path="/userProfiles">
+        <Route
+          index
+          element={
+            <AuthorizedRoute loggedInUser={loggedInUser}>
+              <UserProfiles />
+            </AuthorizedRoute>
+          }
+        />
+        <Route
+          path=":userProfileId"
+          element={
+            <AuthorizedRoute loggedInUser={loggedInUser}>
+              <ProfileDetails />
+            </AuthorizedRoute>
+          }
+        />
+      </Route>
+
       <Route path="*" element={<p>Whoops, nothing here...</p>} />
     </Routes>
   );
