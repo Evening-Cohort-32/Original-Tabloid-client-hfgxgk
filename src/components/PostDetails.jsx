@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { getPostById } from "../services/postService.js"
 import "./Style/PostDetails.css"
 
 export const PostDetails = () => {
   const { postId } = useParams()
   const [post, setPost] = useState({})
+  const navigate = useNavigate()
 
   useEffect(() => {
     getPostById(postId).then(setPost)
@@ -31,9 +32,11 @@ export const PostDetails = () => {
             })}
           </h3>
         </div>
-
         <h3 className="body">{post.content}</h3>
       </div>
+      <button className="comments" onClick={()=>navigate("comments")}>
+        View Comments
+      </button>
     </div>
   )
 }
