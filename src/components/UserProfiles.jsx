@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { getUserProfiles } from "../services/userProfileService.js";
+import { Link } from "react-router-dom";
 
 export const UserProfiles = () => {
   const [userProfiles, setUserProfiles] = useState([]);
@@ -22,7 +23,9 @@ export const UserProfiles = () => {
               <p>
                 <b>{up.fullName}</b>
               </p>
-              <p>{up.userName}</p>
+              <p>
+                <Link to={`/userProfiles/${up.id}`}>{up.userName}</Link>
+              </p>
               <p>Admin Status: {up.isAdmin.toString()}</p>
               <br></br>
             </div>
