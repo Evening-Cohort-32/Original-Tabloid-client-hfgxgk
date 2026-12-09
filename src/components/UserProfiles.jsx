@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
-import { getUserProfiles } from "../services/userProfileService.js";
+import {
+  getUserProfiles,
+  deactivateUserProfile,
+} from "../services/userProfileService.js";
 import { Link } from "react-router-dom";
 
 export const UserProfiles = () => {
@@ -13,10 +16,13 @@ export const UserProfiles = () => {
     getAndSetUserProfiles();
   }, []);
 
-  const confirmDeactivation = () => {
+  const confirmDeactivation = (id) => {
     let confirmation = confirm(
       "Are you sure you want to deactivate this user?",
     );
+    if (confirmation === true) {
+      deactivateUserProfile(id);
+    }
   };
 
   return (
@@ -33,7 +39,9 @@ export const UserProfiles = () => {
                 <Link to={`/userProfiles/${up.id}`}>{up.userName}</Link>
               </p>
               <p>Admin Status: {up.isAdmin.toString()}</p>
-              <button onClick="confirmDeactivation()">Deactivate</button>
+              <button onClick={() => confirmDeactivation(up.id)}>
+                Deactivate
+              </button>
               <br></br>
               <br></br>
               <br></br>
