@@ -13,6 +13,12 @@ export const UserProfiles = () => {
     getAndSetUserProfiles();
   }, []);
 
+  const confirmDeactivation = () => {
+    let confirmation = confirm(
+      "Are you sure you want to deactivate this user?",
+    );
+  };
+
   return (
     <>
       <h2>User Profiles</h2>
@@ -27,6 +33,9 @@ export const UserProfiles = () => {
                 <Link to={`/userProfiles/${up.id}`}>{up.userName}</Link>
               </p>
               <p>Admin Status: {up.isAdmin.toString()}</p>
+              <button onClick="confirmDeactivation()">Deactivate</button>
+              <br></br>
+              <br></br>
               <br></br>
             </div>
           );
