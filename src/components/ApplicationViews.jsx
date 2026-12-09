@@ -6,6 +6,7 @@ import { Login } from "./auth/Login.jsx";
 import { UserProfiles } from "./UserProfiles.jsx";
 import { ProfileDetails } from "./ProfileDetails.jsx";
 import { ViewComments } from "./ViewComments.jsx";
+import { AddComment } from "./AddComment.jsx";
 
 export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
   return (
@@ -42,6 +43,14 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
           element={
             <AuthorizedRoute loggedInUser={loggedInUser}>
               <ViewComments />
+            </AuthorizedRoute>
+          }
+        />
+        <Route
+          path=":postId/addComment"
+          element={
+            <AuthorizedRoute loggedInUser={loggedInUser}>
+              <AddComment />
             </AuthorizedRoute>
           }
         />

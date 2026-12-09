@@ -37,6 +37,7 @@ export const PostDetails = () => {
       <button className="comments" onClick={()=>navigate("comments")}>
         View Comments
       </button>
+      <button className="addComment" onClick={()=>navigate("addComment")}>Add Comment</button>
     </div>
   )
 }
