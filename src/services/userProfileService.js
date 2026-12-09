@@ -7,3 +7,13 @@ export const getUserProfiles = () => {
 export const getUserProfileById = (id) => {
   return fetch(`${apiUrl}/${id}`).then((res) => res.json());
 };
+
+export const deactivateUserProfile = (id) => {
+  return fetch(`${apiUrl}/${id}/Deactivate`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(),
+  });
+};
