@@ -35,7 +35,7 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
           path=":postId"
           element={
             <AuthorizedRoute loggedInUser={loggedInUser}>
-              <PostDetails />
+              <PostDetails loggedInUser={loggedInUser} />
             </AuthorizedRoute>
           }
         />
@@ -43,7 +43,7 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
           path=":postId/comments"
           element={
             <AuthorizedRoute loggedInUser={loggedInUser}>
-              <ViewComments loggedInUser={loggedInUser}/>
+              <ViewComments loggedInUser={loggedInUser} />
             </AuthorizedRoute>
           }
         />

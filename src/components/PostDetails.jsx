@@ -1,16 +1,22 @@
-import { useEffect, useState } from "react"
-import { useNavigate, useParams } from "react-router-dom"
-import { getPostById } from "../services/postService.js"
-import "./Style/PostDetails.css"
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { approvePost, getPostById } from "../services/postService.js";
+import "./Style/PostDetails.css";
 
-export const PostDetails = () => {
-  const { postId } = useParams()
-  const [post, setPost] = useState({})
-  const navigate = useNavigate()
+export const PostDetails = ({ loggedInUser }) => {
+  const { postId } = useParams();
+  const [post, setPost] = useState({});
+  const navigate = useNavigate();
 
   useEffect(() => {
-    getPostById(postId).then(setPost)
-  }, [])
+    getPostById(postId).then(setPost);
+  }, []);
+
+  const handleApprove = () => {
+    approvePost(postId).then(() => {
+      getPostById(postId).then(setPost);
+    });
+  };
 
   return (
     <div className="container">
@@ -34,10 +40,15 @@ export const PostDetails = () => {
         </div>
         <h3 className="body">{post.content}</h3>
       </div>
-      <button className="comments" onClick={()=>navigate("comments")}>
+      <button className="comments" onClick={() => navigate("comments")}>
         View Comments
       </button>
-      <button className="addComment" onClick={()=>navigate("addComment")}>Add Comment</button>
+      <button className="addComment" onClick={() => navigate("addComment")}>
+        Add Comment
+      </button>
+      {loggedInUser?.roles?.includes("Admin") && post.approved !== true && (
+        <button onClick={handleApprove}>Approve</button>
+      )}
     </div>
-  )
-}
+  );
+};
