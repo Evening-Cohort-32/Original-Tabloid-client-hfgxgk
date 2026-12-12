@@ -17,3 +17,13 @@ export const deactivateUserProfile = (id) => {
     body: JSON.stringify(),
   });
 };
+
+export const reactivateUserProfile = (id) => {
+  return fetch(`${apiUrl}/${id}/Reactivate`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(),
+  });
+};
