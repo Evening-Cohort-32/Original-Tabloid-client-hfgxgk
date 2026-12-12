@@ -16,6 +16,24 @@ export const createComment = (comment) => {
 
 export const deleteComment = (commentId) => {
   return fetch(`${apiUrl}/${commentId}`, {
-    method: "DELETE"
+    method: "DELETE",
+  })
+}
+
+export const getCommentById = (commentId) => {
+  return fetch(apiUrl + `/${commentId}/comment`).then((res) => res.json())
+}
+
+export const saveCommentEdit = (comment) => {
+  return fetch(apiUrl + `/${comment.id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(comment),
+  }).then((res)=>{
+    if(!res.ok){
+      return res.json()
+    }
   })
 }
