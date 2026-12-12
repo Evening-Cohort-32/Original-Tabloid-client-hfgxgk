@@ -13,3 +13,9 @@ export const createComment = (comment) => {
     body: JSON.stringify(comment),
   }).then((res) => res.json())
 }
+
+export const deleteComment = (commentId) => {
+  return fetch(`${apiUrl}/${commentId}`, {
+    method: "DELETE"
+  })
+}

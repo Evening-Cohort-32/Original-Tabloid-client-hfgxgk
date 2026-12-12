@@ -9,7 +9,7 @@
   gap: 25px;
 }
 
-.comment{
+.comment-details{
     border: 1px,solid,black;
     padding: 5px;
 }
@@ -32,4 +32,7 @@
 }
 .content{
     font-size: large;
+}
+.comment{
+    
 }
