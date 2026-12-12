@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { Form, FormGroup, Input, Label } from "reactstrap"
-import { createComment } from "../services/commentService.js"
+import { createComment } from "../../services/commentService.js"
 
 export const AddComment = () => {
   const { postId } = useParams()
