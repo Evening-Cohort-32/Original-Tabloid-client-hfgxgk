@@ -5,8 +5,9 @@ import { AuthorizedRoute } from "./auth/AuthorizedRoute.jsx";
 import { Login } from "./auth/Login.jsx";
 import { UserProfiles } from "./UserProfiles.jsx";
 import { ProfileDetails } from "./ProfileDetails.jsx";
-import { ViewComments } from "./ViewComments.jsx";
-import { AddComment } from "./AddComment.jsx";
+
+import { AddComment } from "./Comments/AddComment.jsx";
+import { ViewComments } from "./Comments/ViewComments.jsx";
 
 export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
   return (
