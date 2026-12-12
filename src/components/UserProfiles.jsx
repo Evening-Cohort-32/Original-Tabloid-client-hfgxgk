@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import {
   getUserProfiles,
   deactivateUserProfile,
+  reactivateUserProfile,
 } from "../services/userProfileService.js";
 import { Link } from "react-router-dom";
 
@@ -30,8 +31,21 @@ export const UserProfiles = () => {
     }
   };
 
+  const confirmReactivation = (id) => {
+    const confirmation = confirm(
+      "Are you sure you want to reactivate this user?",
+    );
+    if (confirmation) {
+      reactivateUserProfile(id).then(() => getAndSetUserProfiles());
+    }
+  };
+
   const changeView = () => {
-    setViewDeactivated(true);
+    if (viewDeactivated) {
+      setViewDeactivated(false);
+    } else {
+      setViewDeactivated(true);
+    }
   };
 
   return (
@@ -50,6 +64,9 @@ export const UserProfiles = () => {
                     <Link to={`/userProfiles/${du.id}`}>{du.userName}</Link>
                   </p>
                   <p>Admin Status: {du.isAdmin.toString()}</p>
+                  <button onClick={() => confirmReactivation(du.id)}>
+                    Reactivate
+                  </button>
                   <br></br>
                   <br></br>
                   <br></br>
