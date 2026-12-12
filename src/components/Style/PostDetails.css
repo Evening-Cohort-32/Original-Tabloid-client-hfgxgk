@@ -23,3 +23,7 @@
     flex-direction: row;
     gap: 700px;
 }
+
+.readTime{
+    font-size: large;
+}
