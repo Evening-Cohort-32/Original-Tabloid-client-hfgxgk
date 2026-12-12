@@ -1,12 +1,12 @@
-import { Route, Routes } from "react-router-dom"
-import { Posts } from "./Posts.jsx"
-import { PostDetails } from "./PostDetails.jsx"
-import { AuthorizedRoute } from "./auth/AuthorizedRoute.jsx"
-import { Login } from "./auth/Login.jsx"
-import { UserProfiles } from "./UserProfiles.jsx"
-import { ProfileDetails } from "./ProfileDetails.jsx"
-import { ViewComments } from "./Comments/ViewComments.jsx"
-import { AddComment } from "./Comments/AddComment.jsx"
+import { Route, Routes } from "react-router-dom";
+import { Posts } from "./Posts.jsx";
+import { PostDetails } from "./PostDetails.jsx";
+import { AuthorizedRoute } from "./auth/AuthorizedRoute.jsx";
+import { Login } from "./auth/Login.jsx";
+import { UserProfiles } from "./UserProfiles.jsx";
+import { ProfileDetails } from "./ProfileDetails.jsx";
+import { ViewComments } from "./ViewComments.jsx";
+import { AddComment } from "./AddComment.jsx";
 
 export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
   return (
@@ -81,5 +81,5 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
 
       <Route path="*" element={<p>Whoops, nothing here...</p>} />
     </Routes>
-  )
+  );
 }
