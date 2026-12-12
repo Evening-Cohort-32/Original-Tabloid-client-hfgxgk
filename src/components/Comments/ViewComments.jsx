@@ -48,7 +48,7 @@ export const ViewComments = ({ loggedInUser }) => {
                 <div className="comment-details">
                   <div className="comment-top">
                     <h4 className="author">
-                      {comment.authorUser.userName} {comment.id}
+                      {comment.authorUser.userName}
                     </h4>
                     <h4 className="date">
                       {new Date(comment.creationDate).toLocaleDateString(
