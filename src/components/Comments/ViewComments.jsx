@@ -47,9 +47,7 @@ export const ViewComments = ({ loggedInUser }) => {
               <div className="comment" key={comment.id}>
                 <div className="comment-details">
                   <div className="comment-top">
-                    <h4 className="author">
-                      {comment.authorUser.userName}
-                    </h4>
+                    <h4 className="author">{comment.authorUser.userName}</h4>
                     <h4 className="date">
                       {new Date(comment.creationDate).toLocaleDateString(
                         "en-US",
@@ -65,7 +63,14 @@ export const ViewComments = ({ loggedInUser }) => {
                   <h4 className="content">{comment.content}</h4>
                 </div>
                 {loggedInUser.id == comment.authorUser.id ? (
-                  <button onClick={() => openConfirm(comment.id)}>🗑️</button>
+                  <div className="comment-buttons">
+                    <button onClick={() => openConfirm(comment.id)}>🗑️</button>
+                    <button
+                      onClick={() => navigate(`/editComment/${comment.id}`)}
+                    >
+                      Edit
+                    </button>
+                  </div>
                 ) : (
                   ""
                 )}

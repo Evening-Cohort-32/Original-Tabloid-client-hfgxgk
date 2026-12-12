@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { approvePost, getPostById } from "../services/postService.js";
 import "./Style/PostDetails.css";
+import { PostReadTime } from "./PostReadTime.jsx";
 
 export const PostDetails = ({ loggedInUser }) => {
   const { postId } = useParams();
@@ -29,7 +30,6 @@ export const PostDetails = ({ loggedInUser }) => {
 
         <div className="details">
           <h3>{post.authorUser?.userName}</h3>
-          {/* UserName is not yet accessible */}
           <h3>
             {new Date(post.publicationDate).toLocaleDateString("en-US", {
               month: "short",
@@ -38,6 +38,7 @@ export const PostDetails = ({ loggedInUser }) => {
             })}
           </h3>
         </div>
+        <h4 className="readTime">{PostReadTime(post)}</h4>
         <h3 className="body">{post.content}</h3>
       </div>
       <button className="comments" onClick={() => navigate("comments")}>
