@@ -24,3 +24,20 @@ export const tryGetLoggedInUser = () => {
     return res.status === 401 ? null : res.json();
   });
 };
+
+export const register = (userProfile) => {
+  userProfile.password = btoa(userProfile.password);
+  return fetch(apiUrl + "/register", {
+    credentials: "same-origin",
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userProfile),
+  }).then((res) => {
+    if (res.status === 400) {
+      return res.json();
+    }
+    return tryGetLoggedInUser();
+  });
+};

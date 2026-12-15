@@ -9,6 +9,7 @@ import { ProfileDetails } from "./ProfileDetails.jsx"
 import { AddComment } from "./Comments/AddComment.jsx"
 import { ViewComments } from "./Comments/ViewComments.jsx"
 import { EditComment } from "./Comments/EditComment.jsx"
+import { Register } from "./auth/Register.jsx"
 
 export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
   return (
@@ -69,6 +70,8 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
         path="/login"
         element={<Login setLoggedInUser={setLoggedInUser} />}
       />
+
+      <Route path="/register" element={<Register setLoggedInUser={setLoggedInUser} />} />
 
       <Route path="/userProfiles">
         <Route
