@@ -1,12 +1,12 @@
-const apiUrl = "/api/UserProfile";
+const apiUrl = "/api/UserProfile"
 
 export const getUserProfiles = () => {
-  return fetch(apiUrl).then((res) => res.json());
-};
+  return fetch(apiUrl).then((res) => res.json())
+}
 
 export const getUserProfileById = (id) => {
-  return fetch(`${apiUrl}/${id}`).then((res) => res.json());
-};
+  return fetch(`${apiUrl}/${id}`).then((res) => res.json())
+}
 
 export const deactivateUserProfile = (id) => {
   return fetch(`${apiUrl}/${id}/Deactivate`, {
@@ -15,8 +15,8 @@ export const deactivateUserProfile = (id) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(),
-  });
-};
+  })
+}
 
 export const reactivateUserProfile = (id) => {
   return fetch(`${apiUrl}/${id}/Reactivate`, {
@@ -25,5 +25,5 @@ export const reactivateUserProfile = (id) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(),
-  });
-};
+  })
+}

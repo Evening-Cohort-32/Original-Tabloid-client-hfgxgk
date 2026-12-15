@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button, FormFeedback, FormGroup, Input, Label } from "reactstrap";
 import { login } from "../../services/authService";
 
@@ -52,6 +52,7 @@ export const Login = ({ setLoggedInUser }) => {
       <Button color="primary" onClick={handleSubmit}>
         Login
       </Button>
+      <Link style={{marginLeft: "50px"}} to={"/register"}>Register</Link>
     </div>
   );
 };
