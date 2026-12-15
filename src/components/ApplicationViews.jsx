@@ -1,15 +1,15 @@
-import { Route, Routes } from "react-router-dom"
-import { Posts } from "./Posts.jsx"
-import { PostDetails } from "./PostDetails.jsx"
-import { AuthorizedRoute } from "./auth/AuthorizedRoute.jsx"
-import { Login } from "./auth/Login.jsx"
-import { UserProfiles } from "./UserProfiles.jsx"
-import { ProfileDetails } from "./ProfileDetails.jsx"
-
-import { AddComment } from "./Comments/AddComment.jsx"
-import { ViewComments } from "./Comments/ViewComments.jsx"
-import { EditComment } from "./Comments/EditComment.jsx"
-import { Register } from "./auth/Register.jsx"
+import { Route, Routes } from "react-router-dom";
+import { Posts } from "./Posts.jsx";
+import { PostDetails } from "./PostDetails.jsx";
+import { AuthorizedRoute } from "./auth/AuthorizedRoute.jsx";
+import { Login } from "./auth/Login.jsx";
+import { UserProfiles } from "./UserProfiles.jsx";
+import { ProfileDetails } from "./ProfileDetails.jsx";
+import { EditUserProfile } from "./EditUserProfile.jsx";
+import { AddComment } from "./Comments/AddComment.jsx";
+import { ViewComments } from "./Comments/ViewComments.jsx";
+import { EditComment } from "./Comments/EditComment.jsx";
+import { Register } from "./auth/Register.jsx";
 
 export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
   return (
@@ -71,7 +71,10 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
         element={<Login setLoggedInUser={setLoggedInUser} />}
       />
 
-      <Route path="/register" element={<Register setLoggedInUser={setLoggedInUser} />} />
+      <Route
+        path="/register"
+        element={<Register setLoggedInUser={setLoggedInUser} />}
+      />
 
       <Route path="/userProfiles">
         <Route
@@ -90,9 +93,17 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
             </AuthorizedRoute>
           }
         />
+        <Route
+          path=":userProfileId/edit"
+          element={
+            <AuthorizedRoute loggedInUser={loggedInUser}>
+              <EditUserProfile />
+            </AuthorizedRoute>
+          }
+        />
       </Route>
 
       <Route path="*" element={<p>Whoops, nothing here...</p>} />
     </Routes>
-  )
+  );
 }
