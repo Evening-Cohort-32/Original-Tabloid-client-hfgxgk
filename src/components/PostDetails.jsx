@@ -1,29 +1,33 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { approvePost, getPostById } from "../services/postService.js";
-import "./Style/PostDetails.css";
-import { PostReadTime } from "./PostReadTime.jsx";
+import { useEffect, useState } from "react"
+import { useNavigate, useParams } from "react-router-dom"
+import { approvePost, getPostById } from "../services/postService.js"
+import "./Style/PostDetails.css"
+import { PostReadTime } from "./PostReadTime.jsx"
 
 export const PostDetails = ({ loggedInUser }) => {
-  const { postId } = useParams();
-  const [post, setPost] = useState({});
-  const navigate = useNavigate();
+  const { postId } = useParams()
+  const [post, setPost] = useState({})
+  const navigate = useNavigate()
 
   useEffect(() => {
-    getPostById(postId).then(setPost);
-  }, []);
+    getPostById(postId).then(setPost)
+  }, [])
 
   const handleApprove = () => {
     approvePost(postId).then(() => {
-      getPostById(postId).then(setPost);
-    });
-  };
+      getPostById(postId).then(setPost)
+    })
+  }
 
   return (
     <div className="container">
-      <div className="image-container">
-        <img src={post.headerImage} />
-      </div>
+      {post.headerImage ? (
+        <div className="image-container">
+          <img src={post.headerImage} />
+        </div>
+      ) : (
+        ""
+      )}
       <div className="post-body">
         <h1 className="title">{post.title}</h1>
         <h2 className="category">{post.category?.name}</h2>
@@ -51,5 +55,5 @@ export const PostDetails = ({ loggedInUser }) => {
         <button onClick={handleApprove}>Approve</button>
       )}
     </div>
-  );
-};
+  )
+}
