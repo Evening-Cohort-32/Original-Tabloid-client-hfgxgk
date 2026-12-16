@@ -1,23 +1,33 @@
-import { useEffect, useState } from "react"
-import { useNavigate, useParams } from "react-router-dom"
-import { approvePost, getPostById } from "../services/postService.js"
-import "./Style/PostDetails.css"
-import { PostReadTime } from "./PostReadTime.jsx"
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  approvePost,
+  unapprovePost,
+  getPostById,
+} from "../services/postService.js";
+import "./Style/PostDetails.css";
+import { PostReadTime } from "./PostReadTime.jsx";
 
 export const PostDetails = ({ loggedInUser }) => {
-  const { postId } = useParams()
-  const [post, setPost] = useState({})
-  const navigate = useNavigate()
+  const { postId } = useParams();
+  const [post, setPost] = useState({});
+  const navigate = useNavigate();
 
   useEffect(() => {
-    getPostById(postId).then(setPost)
-  }, [])
+    getPostById(postId).then(setPost);
+  }, []);
 
   const handleApprove = () => {
     approvePost(postId).then(() => {
-      getPostById(postId).then(setPost)
-    })
-  }
+      getPostById(postId).then(setPost);
+    });
+  };
+
+  const handleUnapprove = () => {
+    unapprovePost(postId).then(() => {
+      getPostById(postId).then(setPost);
+    });
+  };
 
   return (
     <div className="container">
@@ -54,6 +64,9 @@ export const PostDetails = ({ loggedInUser }) => {
       {loggedInUser?.roles?.includes("Admin") && post.approved !== true && (
         <button onClick={handleApprove}>Approve</button>
       )}
+      {loggedInUser?.roles?.includes("Admin") && post.approved === true && (
+        <button onClick={handleUnapprove}>Unapprove</button>
+      )}
     </div>
-  )
-}
+  );
+};
