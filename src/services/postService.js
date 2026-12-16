@@ -31,3 +31,17 @@ export const savePost = (newPost) => {
     return { post: data }
   })
 }
+
+export const editPost = (post) => {
+  return fetch(apiUrl + `/${post.id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "Application/json",
+    },
+    body: JSON.stringify(post),
+  }).then((res) => {
+    if (!res.ok) {
+      return res.json()
+    }
+  })
+}

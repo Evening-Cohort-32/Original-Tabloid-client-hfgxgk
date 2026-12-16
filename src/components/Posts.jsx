@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
 import { getAllPosts } from "../services/postService.js"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import "./Style/PostList.css"
 
-export const Posts = () => {
+export const Posts = ({ loggedInUser }) => {
   const [posts, setPosts] = useState([])
-
+  const navigate  = useNavigate()
   const getAndSetPosts = () => {
     getAllPosts().then((postsArray) => setPosts(postsArray))
   }
@@ -27,6 +28,17 @@ export const Posts = () => {
               </p>
               <p>by {post.authorUser.fullName}</p>
               <p>Category: {post.categoryId}</p>
+              {loggedInUser.id === post.authorUserId ? (
+                <button
+                  onClick={() => {
+                    navigate(`${post.id}/edit`)
+                  }}
+                >
+                  Edit
+                </button>
+              ) : (
+                ""
+              )}
               <br></br>
             </div>
           )

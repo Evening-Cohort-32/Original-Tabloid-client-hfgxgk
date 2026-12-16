@@ -11,6 +11,7 @@ import { ViewComments } from "./Comments/ViewComments.jsx"
 import { EditComment } from "./Comments/EditComment.jsx"
 import { Register } from "./auth/Register.jsx"
 import { CreatePost } from "./CreatePost.jsx"
+import { EditPost } from "./EditPost.jsx"
 
 export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
   return (
@@ -30,7 +31,7 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
           index
           element={
             <AuthorizedRoute loggedInUser={loggedInUser}>
-              <Posts />
+              <Posts loggedInUser={loggedInUser} />
             </AuthorizedRoute>
           }
         />
@@ -46,7 +47,15 @@ export default function ApplicationViews({ loggedInUser, setLoggedInUser }) {
           path="create"
           element={
             <AuthorizedRoute loggedInUser={loggedInUser}>
-              <CreatePost loggedInUser={loggedInUser} />
+              <CreatePost />
+            </AuthorizedRoute>
+          }
+        />
+        <Route
+          path=":postId/edit"
+          element={
+            <AuthorizedRoute loggedInUser={loggedInUser}>
+              <EditPost />
             </AuthorizedRoute>
           }
         />
