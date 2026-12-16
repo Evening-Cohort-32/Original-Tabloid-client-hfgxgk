@@ -45,3 +45,9 @@ export const editPost = (post) => {
     }
   })
 }
+
+export const removePost = (postId) => {
+  return fetch(apiUrl + `/${postId}`, {
+    method: "DELETE",
+  })
+}
