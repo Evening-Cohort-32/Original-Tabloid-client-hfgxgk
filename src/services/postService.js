@@ -1,18 +1,24 @@
-const apiUrl = "/api/Post"
+const apiUrl = "/api/Post";
 
 export const getAllPosts = () => {
-  return fetch(apiUrl).then((res) => res.json())
-}
+  return fetch(apiUrl).then((res) => res.json());
+};
 
 export const getPostById = (postId) => {
-  return fetch(apiUrl + `/${postId}`).then((res) => res.json())
-}
+  return fetch(apiUrl + `/${postId}`).then((res) => res.json());
+};
 
 export const approvePost = (id) => {
   return fetch(`${apiUrl}/${id}/approve`, {
     method: "PUT",
-  })
-}
+  });
+};
+
+export const unapprovePost = (id) => {
+  return fetch(`${apiUrl}/${id}/unapprove`, {
+    method: "PUT",
+  });
+};
 
 export const savePost = (newPost) => {
   return fetch(apiUrl, {
@@ -22,15 +28,15 @@ export const savePost = (newPost) => {
     },
     body: JSON.stringify(newPost),
   }).then(async (res) => {
-    const data = await res.json()
+    const data = await res.json();
 
     if (!res.ok) {
-      return { errors: data.errors || data }
+      return { errors: data.errors || data };
     }
 
-    return { post: data }
-  })
-}
+    return { post: data };
+  });
+};
 
 export const editPost = (post) => {
   return fetch(apiUrl + `/${post.id}`, {
@@ -41,7 +47,7 @@ export const editPost = (post) => {
     body: JSON.stringify(post),
   }).then((res) => {
     if (!res.ok) {
-      return res.json()
+      return res.json();
     }
-  })
-}
+  });
+};
