@@ -77,12 +77,14 @@ export const UserProfiles = () => {
               return (
                 <div key={up.id}>
                   <p>
-                    <b>{up.fullName}</b>
+                    <b>{up.fullName}</b>{" "}
+                    <Link to={`/userProfiles/${up.id}/edit`}>Edit</Link>
                   </p>
                   <p>
                     <Link to={`/userProfiles/${up.id}`}>{up.userName}</Link>
                   </p>
                   <p>Admin Status: {up.isAdmin.toString()}</p>
+
                   <button onClick={() => confirmDeactivation(up.id)}>
                     Deactivate
                   </button>
